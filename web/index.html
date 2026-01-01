@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalesTracker - Sales & Analytics Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 SalesTracker</h1>
+            <p>Manage your sales transactions and analyze your data</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="showTab('add')">Add Transaction</button>
+            <button class="tab-btn" onclick="showTab('list')">View Transactions</button>
+            <button class="tab-btn" onclick="showTab('analytics')">Analytics</button>
+        </nav>
+
+        <!-- Add Transaction Tab -->
+        <div id="add" class="tab-content active">
+            <h2>Add New Transaction</h2>
+            <form id="addForm" onsubmit="addItem(event)">
+                <div class="form-group">
+                    <label for="type">Type *</label>
+                    <select id="type" required>
+                        <option value="">Select type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount *</label>
+                    <input type="number" id="amount" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="date">Date *</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <input type="text" id="category" maxlength="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Transaction</button>
+            </form>
+            <div id="addMessage" class="message"></div>
+        </div>
+
+        <!-- List Transactions Tab -->
+        <div id="list" class="tab-content">
+            <h2>Transactions</h2>
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Type:</label>
+                    <select id="filterType" onchange="loadItems()">
+                        <option value="">All</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Category:</label>
+                    <input type="text" id="filterCategory" onchange="loadItems()" placeholder="Filter by category">
+                </div>
+                <div class="filter-group">
+                    <label>From Date:</label>
+                    <input type="date" id="filterFrom" onchange="loadItems()">
+                </div>
+                <div class="filter-group">
+                    <label>To Date:</label>
+                    <input type="date" id="filterTo" onchange="loadItems()">
+                </div>
+                <div class="filter-group">
+                    <label>Sort By:</label>
+                    <select id="sortBy" onchange="loadItems()">
+                        <option value="date">Date</option>
+                        <option value="amount">Amount</option>
+                        <option value="category">Category</option>
+                        <option value="created_at">Created At</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Order:</label>
+                    <select id="sortOrder" onchange="loadItems()">
+                        <option value="DESC">Descending</option>
+                        <option value="ASC">Ascending</option>
+                    </select>
+                </div>
+                <button class="btn btn-secondary" onclick="exportCSV()">Export CSV</button>
+            </div>
+            <div id="itemsTable"></div>
+            <div id="listMessage" class="message"></div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="analytics" class="tab-content">
+            <h2>Analytics Dashboard</h2>
+            <div class="analytics-filters">
+                <div class="filter-group">
+                    <label>From Date *</label>
+                    <input type="date" id="analyticsFrom" required>
+                </div>
+                <div class="filter-group">
+                    <label>To Date *</label>
+                    <input type="date" id="analyticsTo" required>
+                </div>
+                <div class="filter-group">
+                    <label>Type:</label>
+                    <select id="analyticsType">
+                        <option value="">All</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Category:</label>
+                    <input type="text" id="analyticsCategory" placeholder="Filter by category">
+                </div>
+                <button class="btn btn-primary" onclick="loadAnalytics()">Calculate Analytics</button>
+            </div>
+            <div id="analyticsResults"></div>
+            <div id="analyticsMessage" class="message"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
